@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+
+    --color-primary-50: #fdf5f7;
+    --color-primary-100: #fae8ec;
+    --color-primary-200: #f4d0d8;
+    --color-primary-300: #e9aab8;
+    --color-primary-400: #d97992;
+    --color-primary-500: #c45673;
+    --color-primary-600: #a83d5a;
+    --color-primary-700: #8b2f49;
+    --color-primary-800: #74293f;
+    --color-primary-900: #622638;
+
+    --color-secondary-50: #f4f7f4;
+    --color-secondary-100: #e7eee8;
+    --color-secondary-200: #cfdcd1;
+    --color-secondary-300: #a9c0ad;
+    --color-secondary-400: #7f9e86;
+    --color-secondary-500: #5f8068;
+    --color-secondary-600: #4a6652;
+    --color-secondary-700: #3c5243;
+
+    --color-background: #fbf8f4;
+    --color-surface: #ffffff;
+    --color-ink: #2d2525;
+    --color-muted: #786b6b;
+    --color-line: #eadfd9;
+    --color-success: #237a55;
+    --color-warning: #a16207;
+    --color-danger: #b42318;
+    --color-info: #2563eb;
+
+    --radius-card: 1rem;
+    --shadow-soft: 0 10px 30px -18px rgb(98 38 56 / 0.28);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-ink antialiased;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary-500);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+
+    .form-input {
+        @apply block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink shadow-xs transition placeholder:text-muted/60 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+    }
+
+    .form-input-error {
+        @apply border-danger focus:border-danger focus:ring-danger/20;
+    }
+
+    .form-help {
+        @apply mt-1.5 text-xs text-muted;
+    }
+
+    .form-error {
+        @apply mt-1.5 flex items-center gap-1.5 text-sm text-danger;
+    }
+
+    .form-checkbox {
+        @apply size-4 rounded border-line text-primary-600 focus:ring-primary-500/30;
+    }
+
+    .table-base {
+        @apply w-full divide-y divide-line text-left text-sm;
+    }
+
+    .table-base thead {
+        @apply bg-primary-50/60 text-xs font-semibold uppercase tracking-wide text-muted;
+    }
+
+    .table-base th {
+        @apply whitespace-nowrap px-4 py-3;
+    }
+
+    .table-base td {
+        @apply px-4 py-4 align-middle;
+    }
+
+    .table-base tbody {
+        @apply divide-y divide-line bg-surface;
+    }
+
+    .link-primary {
+        @apply font-medium text-primary-700 underline underline-offset-2 transition hover:text-primary-900;
+    }
+}
